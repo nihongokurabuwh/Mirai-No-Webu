@@ -10,7 +10,7 @@
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
     "index.html": "404.html, offline.html, manifest.webmanifest, service-worker.js, robots.txt, sitemap.xml, favicon.ico, favicon.png",
-    ".gitignore": "cspell.json, .cursorignore, .cursorrules"
+    ".gitignore": "cspell.json"
   },
   "search.exclude": {
     "**/.git": true,
@@ -39,5 +39,6 @@
     "**/arsip/**": true,
     "**/*.bak": true,
     "**/js/kamus-kanji-data.js": true
-  }
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }

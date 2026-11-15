@@ -28,7 +28,7 @@ Dokumen ini disusun sebagai **Buku Saku Serah-Terima Jabatan (Sertijab)** untuk 
    - [5.2 Dua Contoh Prompt F-A-K-T-A Realistis](#52-dua-contoh-prompt-f-a-k-t-a-realistis)
    - [5.3 Matriks Role AI Agent & Kapan Menggunakannya](#53-matriks-role-ai-agent--kapan-menggunakannya)
    - [5.4 Workflow Terstruktur 6 Langkah AI Agent](#54-workflow-terstruktur-6-langkah-ai-agent)
-   - [5.5 Penempatan Berkas Konfigurasi AI Resmi](#55-penempatan-berkas-konfigurasi-ai-resmi)
+   - [5.5 Penempatan Berkas Konfigurasi AI Terpusat di panduan/](#55-penempatan-berkas-konfigurasi-ai-terpusat-di-panduan)
 6. [Panduan Alur Git & Deployment GitHub Pages](#6-panduan-alur-git--deployment-github-pages)
 7. [Checklist Serah-Terima Jabatan & Kontak](#7-checklist-serah-terima-jabatan--kontak)
 
@@ -119,7 +119,7 @@ Workspace ini telah dibekali berkas konfigurasi otomatis `.vscode/settings.json`
 
 1. **File Nesting Otomatis (`explorer.fileNesting.enabled: true`)**:
    - Di root direktori, file pelengkap web/PWA (`404.html`, `offline.html`, `manifest.webmanifest`, `service-worker.js`, `robots.txt`, `sitemap.xml`, `favicon.ico`, `favicon.png`) secara otomatis **dikelompokkan rapi di bawah `index.html`**.
-   - Berkas konfigurasi linter & AI (`cspell.json`, `.cursorignore`, `.cursorrules`) **dikelompokkan di bawah `.gitignore`**.
+   - Berkas konfigurasi linter (`cspell.json`) **dikelompokkan di bawah `.gitignore`**.
    - Hasilnya, sidebar explorer terlihat sangat ringkas, bersih, dan profesional tanpa risiko merusak letak fisik file yang dibutuhkan browser dan hosting.
 2. **Format on Save Otomatis**:
    - `editor.formatOnSave: true` dan `editor.tabSize: 2` memastikan baris kode selalu rapi setiap kali menekan `Ctrl + S`.
@@ -424,7 +424,7 @@ Untuk menjaga marwah dan estetika website Mirai no Webu, seluruh developer wajib
 
 ## 5. Kolaborasi Modern AI Coding Agent (Workflow & Prompt Engineering)
 
-Pengembangan website Mirai no Webu dioptimalkan untuk berkolaborasi dengan asisten kecerdasan buatan (**Google Antigravity**, **Cursor AI**, **GitHub Copilot**, **Claude Code**). Agar hasil coding AI akurat, tidak merusak struktur lain, dan hemat token, gunakan panduan berikut:
+Pengembangan website Mirai no Webu dioptimalkan untuk berkolaborasi dengan asisten kecerdasan buatan berbasis **Google Antigravity / Gemini** (didukung panduan terpusat di folder `panduan/`). Agar hasil coding AI akurat, tidak merusak struktur lain, dan hemat token, gunakan panduan berikut:
 
 ---
 
@@ -508,7 +508,7 @@ Memilih persona yang tepat membuat AI merespons dengan solusi terbaik:
 | Role AI Agent | Domain Keahlian Utama | Kapan Sebaiknya Digunakan? |
 | :--- | :--- | :--- |
 | **Frontend UI/UX & Responsive Specialist** | Modular CSS (`css/pages/`), flexbox, grid, estetika Wagara Jepang, WCAG AAA, dan media query responsif. | Saat memperbaiki tata letak kartu, navigasi navbar/drawer, tipografi judul, pewarnaan dark mode, atau bug visual di layar HP. |
-| **Clean Architecture & DevOps Specialist** | Kebersihan repositori, `.gitignore`, `.cursorignore`, File Nesting VS Code, token efficiency, dan audit git. | Saat membersihkan file sampah, merapikan struktur folder, mencegah memory leak context window, atau menyelesaikan konflik git. |
+| **Clean Architecture & DevOps Specialist** | Kebersihan repositori, `.gitignore`, File Nesting VS Code, token efficiency, dan audit git. | Saat membersihkan file sampah, merapikan struktur folder, mencegah memory leak context window, atau menyelesaikan konflik git. |
 | **AI Conversation Designer & Prompt Engineer** | Natural persona, anti-cringe prompting, dynamic user mirroring, dan logika respon offline. | Saat menyetel kepribadian maskot Sora di `js/sora.js` (mode standard, teman, sensei, atau husbu yang natural dan tidak kaku). |
 | **Fullstack Web Standards Specialist** | Arsitektur Zero-Framework, Vanilla JS (ES6+), PWA Service Worker, manifest, dan manipulasi DOM cepat. | Saat menambahkan fitur interaktif baru (filter kamus, kanvas goresan kanji, drawer keranjang toko, validasi input formulir). |
 | **Technical Writer & Documentation Specialist** | Penyusunan panduan pengguna, dokumentasi developer, changelog, dan buku saku serah-terima jabatan. | Saat memperbarui `PANDUAN-DEVELOPER.md`, `agent.md`, `CONTEKAN-TAG.md`, atau menyusun instruksi sertijab pengurus baru. |
@@ -549,14 +549,14 @@ flowchart LR
 
 ---
 
-### 5.5 Penempatan Berkas Konfigurasi AI Resmi
+### 5.5 Penempatan Berkas Konfigurasi AI Terpusat di `panduan/`
 
-Agar tidak membingungkan pengembang dan asisten AI, aturan konfigurasi ditempatkan sesuai standar resmi masing-masing tool:
+Untuk menjaga kebersihan root direktori (*Clean Root Architecture*), seluruh instruksi, aturan desain, dan konteks proyek dipusatkan di dalam folder **`panduan/`**:
 
-- **GitHub Copilot**: Berada di **`.github/copilot-instructions.md`** (standar resmi GitHub Copilot di VS Code & GitHub).
-- **Cursor AI**: Berada di **`.cursorrules`** pada root direktori (di-nest otomatis di bawah `.gitignore` di VS Code explorer).
-- **Google Antigravity**: Membaca langsung berkas **`panduan/agent.md`** dan **`panduan/CONTEKAN-TAG.md`** di workspace.
-- **Folder `panduan/ai-configs/`**: Berfungsi sebagai repositori rujukan dan pencadangan (*backup central*).
+- **`panduan/agent.md`**: Master instruksi sistem, protokol eksekusi cepat, standar desain Wagara & anti-AI slop, serta alur 6 langkah agent.
+- **`panduan/GEMINI.md`**: Panduan ringkas konteks proyek, panduan HTML/CSS statis, aturan alur Git, dan verifikasi visual.
+- **`panduan/CONTEKAN-TAG.md`**: Peta cepat satu pintu pemetaan file HTML -> CSS (`css/pages/`) -> JS (`js/`).
+- **`panduan/PANDUAN-DEVELOPER.md`**: Buku panduan lengkap serah-terima jabatan dan tata kelola teknis.
 
 ---
 

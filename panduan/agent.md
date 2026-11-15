@@ -126,10 +126,10 @@ Setiap eksekusi tugas oleh AI Agent WAJIB mengikuti siklus alur kerja 6 tahap be
 
 ### A. Arsitektur Folder Modular (Clean Root Standard)
 Seluruh berkas website Mirai no Webu dikelompokkan secara terstruktur ke dalam folder tematik:
-- **Root (`/`)**: Berisi berkas inti publik web & PWA (**index.html**, **404.html**, **offline.html**, **manifest.webmanifest**, **service-worker.js**, **robots.txt**, **sitemap.xml**, **favicon.ico**, **favicon.png**, **README.md**, **.gitignore**, **.cursorignore**, **cspell.json**, dan folder **`.vscode/`**). Seluruh file pelengkap di-nest secara elegan di bawah `index.html` dan `.gitignore` di sidebar VS Code.
+- **Root (`/`)**: Berisi berkas inti publik web & PWA (**index.html**, **404.html**, **offline.html**, **manifest.webmanifest**, **service-worker.js**, **robots.txt**, **sitemap.xml**, **favicon.ico**, **favicon.png**, **README.md**, **.gitignore**, **cspell.json**, dan folder **`.vscode/`**). Seluruh file pelengkap di-nest secara elegan di bawah `index.html` dan `.gitignore` di sidebar VS Code.
 - **`css/`**: Berisi master stylesheet antarmuka (`css/style.css`) yang memanggil 11 berkas CSS berbasis halaman di sub-folder `css/pages/` (`global.css`, `navbar-hero-footer.css`, `beranda.css`, `kelas-materi.css`, `kamus.css`, `program-fasilitas-divisi.css`, `tentang.css`, `rekomendasi-motivasi.css`, `peringkat.css`, `lomba.css`, `toko.css`).
 - **`js/`**: Berisi seluruh logika JavaScript modular (`main.js`, `kelas-latihan.js`, `kamus-kanji.js`, `kamus-kana.js`, `stroke.js`, `stroke-data.js`, `sora.js`, dll.).
-- **`panduan/`**: Berisi dokumentasi arsitektur proyek (`panduan/tree.md`, `panduan/agent.md`, `panduan/CONTEKAN-TAG.md`, `panduan/PANDUAN-DEVELOPER.md`, dan folder konfigurasi AI `panduan/ai-configs/`).
+- **`panduan/`**: Berisi dokumentasi arsitektur proyek (`panduan/tree.md`, `panduan/agent.md`, `panduan/GEMINI.md`, `panduan/CONTEKAN-TAG.md`, `panduan/PANDUAN-DEVELOPER.md`).
 - **`data/`**: Berisi basis data lokal JSON (`kamus-kana.json`, `kamus-kanji.json`, `kanji-meta.json`) yang menyuplai data untuk Kamus dan Latihan Kana/Kanji.
 - **`tentang/`**: Profil lengkap klub Mirai No Hana (`index.html`).
 - **`lomba/`**: Informasi 9 agenda lomba & festival jejepangan (3 halaman) (`index.html`).

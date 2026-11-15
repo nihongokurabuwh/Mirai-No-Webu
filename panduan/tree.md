@@ -15,7 +15,6 @@ Mirai-No-Webu/
 │   ├── [Nested] favicon.ico        # Ikon favicon tab peramban web resmi klub (Logo lingkaran NK)
 │   └── [Nested] favicon.png        # Favicon PNG resolusi tinggi logo lingkaran NK
 ├── .gitignore                      # Konfigurasi pengabaian Git (Python venv, cache, OS metadata)
-│   ├── [Nested] .cursorignore      # Konfigurasi efisiensi context window & indexing AI Agent (Cursor/AI)
 │   └── [Nested] cspell.json        # Konfigurasi Code Spell Checker (kamus & ignorasi kata bilingual)
 ├── README.md                       # Profil utama repositori & dokumentasi Sources & Credits
 ├── .vscode/                        # Konfigurasi workspace editor VS Code / Antigravity
@@ -59,10 +58,7 @@ Mirai-No-Webu/
 │   ├── CONTEKAN-TAG.md             # Acuan cepat pemetaan halaman -> CSS -> JS (Otak Otomatis)
 │   ├── tree.md                     # Peta struktur direktori lengkap proyek ini
 │   ├── agent.md                    # Pedoman aturan desain, protokol eksekusi cepat, dan persona AI
-│   └── ai-configs/                 # Konfigurasi AI Assistant (Clean Root Standard)
-│       ├── .cursorrules            # Aturan otomatis untuk Cursor AI
-│       ├── copilot-instructions.md # Instruksi otomatis untuk GitHub Copilot
-│       └── README.md               # Panduan penggunaan AI rules di berbagai editor
+│   └── GEMINI.md                   # Panduan konteks proyek, aturan HTML/CSS, Git workflow & verifikasi visual
 │
 ├── data/                           # Basis Data Lokal JSON (Menyuplai Kamus & Latihan)
 │   ├── README.md                   # Dokumentasi relasi & fungsi basis data JSON
@@ -205,4 +201,4 @@ Mirai-No-Webu/
 
 > [!NOTE]
 > **Efisiensi Workspace & AI Context Safeguard**:
-> Direktori `.venv/` (Python virtual environment), `.cache/` (cache lokal), `arsip/` (arsip proyek), `data/*.json` (basis data mentah), dan laporan render `skrip/laporan/stroke-review.html` dipelihara secara lokal namun sepenuhnya dikecualikan dari Git (`.gitignore`), indeks pencarian/watcher VS Code (`.vscode/settings.json`), serta token context window AI (`.cursorignore`). File-file konfigurasi dan berkas publik root dirapikan menggunakan fitur *File Nesting* VS Code demi menjaga arsitektur *Clean Root Standard*.
+> Direktori `.venv/` (Python virtual environment), `.cache/` (cache lokal), `arsip/` (arsip proyek), `data/*.json` (basis data mentah), dan laporan render `skrip/laporan/stroke-review.html` dipelihara secara lokal namun sepenuhnya dikecualikan dari Git (`.gitignore`) serta indeks pencarian/watcher VS Code (`.vscode/settings.json`). File-file konfigurasi dan berkas publik root dirapikan menggunakan fitur *File Nesting* VS Code demi menjaga arsitektur *Clean Root Standard*.
