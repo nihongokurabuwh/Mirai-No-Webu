@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preload" as="image" href="./images/mirai/background/Sora.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="./images/mirai/Sora.webp" type="image/webp" fetchpriority="high">
     <title>404 — Halaman Tidak Ditemukan | MIRAI NO HANA</title>
     <meta name="description" content="Halaman yang kamu tuju tidak ditemukan atau telah dipindahkan. Kembali ke beranda resmi Klub Bahasa Jepang MIRAI NO HANA SMA Wachid Hasyim 2 Taman.">
     <meta name="theme-color" content="#141018">
@@ -13,194 +13,518 @@
     <link rel="shortcut icon" href="./favicon.ico">
     <link rel="apple-touch-icon" href="./favicon.png">
 
-    <!-- Open Graph (Facebook / WhatsApp / Discord) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MIRAI NO HANA">
-    <meta property="og:title" content="Halaman Tidak Ditemukan — MIRAI NO HANA">
-    <meta property="og:description" content="Halaman yang kamu tuju tidak ditemukan atau telah dipindahkan. Kembali ke beranda resmi Klub Bahasa Jepang MIRAI NO HANA SMA Wachid Hasyim 2 Taman.">
+    <meta property="og:title" content="404 — Halaman Tidak Ditemukan | MIRAI NO HANA">
+    <meta property="og:description" content="Sepertinya kamu tersesat di lorong sekolah, Senpai! Yuk kembali ke beranda bersama Sora.">
     <meta property="og:url" content="https://nihongokurabuwh.github.io/Mirai-No-Webu/404.html">
     <meta property="og:image" content="https://nihongokurabuwh.github.io/Mirai-No-Webu/images/mirai/logo/NK.png">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Halaman Tidak Ditemukan — MIRAI NO HANA">
-    <meta name="twitter:description" content="Halaman yang kamu tuju tidak ditemukan atau telah dipindahkan. Kembali ke beranda resmi Klub Bahasa Jepang MIRAI NO HANA SMA Wachid Hasyim 2 Taman.">
+    <meta name="twitter:title" content="404 — Halaman Tidak Ditemukan | MIRAI NO HANA">
+    <meta name="twitter:description" content="Sepertinya kamu tersesat di lorong sekolah, Senpai! Yuk kembali ke beranda bersama Sora.">
     <meta name="twitter:image" content="https://nihongokurabuwh.github.io/Mirai-No-Webu/images/mirai/logo/NK.png">
 
-    <!-- Open Graph (Facebook / WhatsApp / Discord) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Serif+JP:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet">
 
-    <!-- Twitter Cards -->
+    <style>
+        :root {
+            --pink: #ff4f91;
+            --pink-soft: #ff6b9e;
+            --bg-dark: #141018;
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.84);
+        }
 
-    <!-- Open Graph (Facebook / WhatsApp / Discord) -->
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
-    <!-- Twitter Cards -->
-        <link rel=preconnect href="https://fonts.googleapis.com">
-    <link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Serif+JP:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=8f0f7ffd">
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Skip-Link Aksesibilitas */
+        .skip-link {
+            position: absolute;
+            top: -120px;
+            left: 16px;
+            z-index: 200;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: var(--pink);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 16px;
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--pink-soft);
+            outline-offset: 3px;
+        }
+
+        /* Header Atas (Persis Gaya Hero Index) */
+        .home-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .home-header > * {
+            pointer-events: auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .brand:hover {
+            transform: translateY(-1px);
+        }
+
+        .brand img {
+            display: block;
+            height: clamp(42px, 5vw, 56px);
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+        }
+
+        .menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: rgba(20, 16, 24, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 79, 145, 0.22);
+            border-color: rgba(255, 107, 158, 0.65);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Full-Screen 404 (Persis Tampilan Gambar 2) */
+        .hero-404 {
+            position: relative;
+            width: 100%;
+            min-height: 100dvh;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+        }
+
+        .hero-404-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            z-index: 0;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Overlay Gelap Halus agar Teks Putih & Pink Terbaca Tajam */
+        .hero-404::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(20, 16, 24, 0.78) 0%, rgba(20, 16, 24, 0.34) 55%, rgba(20, 16, 24, 0.06) 100%),
+                linear-gradient(0deg, rgba(14, 11, 18, 0.72) 0%, rgba(14, 11, 18, 0.18) 46%, transparent 78%);
+        }
+
+        /* Posisi Teks Kiri Bawah Persis Hero Index */
+        .hero-text-box {
+            position: relative;
+            z-index: 10;
+            width: min(760px, 90%);
+            margin: 0 0 8vh 5%;
+            padding-top: 96px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            animation: heroFadeIn 0.7s ease-out both;
+        }
+
+        .hero-eyebrow {
+            margin: 0 0 8px;
+        }
+
+        .hero-eyebrow .jp-kanji {
+            font-family: "Noto Serif JP", serif;
+            font-size: clamp(1.3rem, 3vw, 2.15rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--pink);
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            color: #ffffff;
+            text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-title span {
+            color: var(--pink);
+        }
+
+        .hero-dialog {
+            margin: 16px 0 0;
+            max-width: 52ch;
+            font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+            line-height: 1.6;
+            color: var(--text-muted);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-dialog em {
+            color: #ffb8d9;
+            font-style: italic;
+        }
+
+        /* Tombol Navigasi Bersih */
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn-hero-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff4f91 0%, #d91b68 100%);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-decoration: none;
+            border: 1px solid rgba(255, 194, 220, 0.4);
+            box-shadow: 0 10px 26px rgba(255, 79, 145, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(255, 79, 145, 0.55);
+            filter: brightness(1.06);
+        }
+
+        .btn-hero-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: rgba(20, 16, 24, 0.62);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-hero-secondary:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 79, 145, 0.2);
+            border-color: rgba(255, 142, 192, 0.6);
+        }
+
+        /* Drawer Navigasi */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(7, 5, 12, 0.72);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .drawer-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            width: min(320px, 86vw);
+            padding: 24px 20px;
+            background: rgba(18, 13, 28, 0.96);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 142, 192, 0.24);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            transform: translateX(100%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .drawer-nav.is-open {
+            transform: translateX(0);
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .drawer-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--pink-soft);
+        }
+
+        .drawer-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .drawer-links a {
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .drawer-links a:hover {
+            background: rgba(255, 79, 145, 0.16);
+            color: var(--pink-soft);
+        }
+
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .home-header {
+                padding: 16px 20px;
+            }
+
+            .menu-btn {
+                padding: 10px 18px;
+                font-size: 0.78rem;
+            }
+
+            .hero-404-bg {
+                object-position: 68% 18%;
+            }
+
+            .hero-text-box {
+                width: calc(100% - 40px);
+                margin: 0 20px 36px;
+            }
+
+            .hero-actions > a {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-text-box {
+                animation: none !important;
+            }
+        }
+    </style>
 </head>
-<body class="page-404">
+<body>
     <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
-    <!-- Header Resmi -->
+
     <header class="home-header">
-        <a class="brand" href="index.html">
-            <img loading="eager" fetchpriority="high" decoding="async" src="images/mirai/logo/MNH1-nav.png" alt="MIRAI NO HANA" width="407" height="123">
+        <a class="brand" href="./index.html" aria-label="Beranda Mirai No Hana">
+            <img src="./images/mirai/logo/MNH1-nav.webp" onerror="this.onerror=null;this.src='./images/mirai/logo/MNH1-nav.png';" alt="MIRAI NO HANA" width="407" height="123">
         </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka Menu" aria-expanded="false" aria-controls="drawerNav">MENU ☰</button>
     </header>
 
-    <button class="menu-btn" type="button" aria-label="Buka Menu" aria-expanded="false">MENU ☰</button>
+    <main id="main-content" class="hero-404">
+        <img
+            class="hero-404-bg"
+            src="./images/mirai/Sora.webp"
+            data-fallback-1="./images/mirai/Sora.png"
+            data-fallback-2="./images/mirai/background/Sora.webp"
+            alt="Ilustrasi Sora maskot Mirai no Hana"
+            width="1600"
+            height="900"
+            decoding="async"
+        >
 
-    <div class="sidebar-overlay" aria-hidden="true"></div>
-    <aside class="sidebar-nav" aria-label="Menu Navigasi">
-        <div class="sidebar-header">
-            <span class="sidebar-label">MENU</span>
-            <button class="close-btn" type="button" aria-label="Tutup Menu">✕</button>
-        </div>
-        <nav class="sidebar-links">
-            <a href="index.html">BERANDA</a>
-            <a href="kelas/index.html">KELAS &amp; KURIKULUM</a>
-            <a href="kamus/index.html">KAMUS</a>
-            <a href="kegiatan/index.html">PROGRAM &amp; FASILITAS</a>
-            <a href="toko/index.html">TOKO</a>
-            <a href="peringkat/index.html">PAPAN PERINGKAT</a>
-            <a href="lomba/index.html">LOMBA &amp; ACARA</a>
-            <a href="tentang/index.html">TENTANG</a>
-        </nav>
-        <div class="sidebar-footer">
-            <img loading="eager" fetchpriority="high" decoding="async" class="sidebar-footer-logo" src="images/mirai/logo/MNH1-nav.png" alt="MIRAI NO HANA" width="407" height="123">
-            <p class="sidebar-footer-desc">Website Resmi Klub Bahasa &amp; Kebudayaan Jepang MIRAI NO HANA SMA Wachid Hasyim 2 Taman Sidoarjo.<br><br><span class="sidebar-footer-sub">Situs web ini dirancang dan dikembangkan secara independen oleh kepengurusan siswa Klub Jepang MIRAI NO HANA sebagai sarana belajar bahasa Jepang, informasi kegiatan klub, dan fasilitas digital anggota.</span></p>
-            <div class="sidebar-footer-social">
-                <a class="sidebar-social-link" href="https://www.instagram.com/mirainohana_smawh2?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mirai No Hana">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                    <span>@mirainohana_smawh2</span>
+        <div class="hero-text-box">
+            <p class="hero-eyebrow"><span class="jp-kanji" lang="ja">ページが見つかりません</span></p>
+            <h1 class="hero-title">ERROR <span>404</span></h1>
+            <p class="hero-dialog">
+                “<em>Ano...</em> sepertinya kamu tersesat di lorong sekolah, Senpai! Jangan cemas, yuk Sora antar kembali ke kelas~”
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn-hero-primary" href="./index.html">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
+                    <span>Kembali ke Beranda</span>
                 </a>
-                <a class="sidebar-social-link" href="https://www.tiktok.com/@nihongo.kurabu.wh2?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok Mirai No Hana">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743 2.895 2.895 0 0 1 3.19-4.51v-3.5a6.34 6.34 0 0 0-1.001-.08 6.345 6.345 0 0 0-6.343 6.345 6.345 6.345 0 0 0 6.343 6.345 6.34 6.34 0 0 0 6.343-6.345V8.751a8.28 8.28 0 0 0 4.884 1.579V6.88a4.83 4.83 0 0 1-1-.194z"/></svg>
-                    <span>@nihongo.kurabu.wh2</span>
+                <a class="btn-hero-secondary" href="./sora/index.html">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Tanya Sora</span>
                 </a>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Konten 404 Khas Mirai no Hana -->
-    <main id="main-content" class="error-404-container">
-        <!-- Efek Kelopak Bunga Sakura Melayang -->
-        <div class="sakura-field" aria-hidden="true">
-            <div class="sakura-petal"></div>
-            <div class="sakura-petal"></div>
-            <div class="sakura-petal"></div>
-            <div class="sakura-petal"></div>
-            <div class="sakura-petal"></div>
-            <div class="sakura-petal"></div>
-        </div>
-
-        <section class="error-404-card">
-            <div class="error-404-badge">🌸 MIRAI NO HANA · KABINET SORA</div>
-            <div class="error-404-code">404</div>
-
-            <!-- Maskot Sora & Gelembung Dialog Interaktif -->
-            <div class="error-404-mascot-wrap">
-                <img class="error-404-mascot" src="images/mirai/background/Sora.png" alt="Maskot Sora Bingung" loading="lazy" decoding="async" width="1672" height="941">
-                <div class="sora-speech-bubble">
-                    <p>“<em>Ano...</em> sepertinya kamu tersesat di lorong sekolah, senpai! Jangan cemas, yuk Sora antar kembali ke kelas~ ✨”</p>
-                </div>
-            </div>
-
-            <h1 class="error-404-title">Ups! Halaman Tidak Ditemukan</h1>
-            <div class="error-404-subtitle">404 NOT FOUND · ページが見つかりません</div>
-            <p class="error-404-desc">Tautan yang kamu masukkan mungkin salah ketik, telah diganti jalurnya, atau materi sedang dalam pembaruan berkala oleh pengurus.</p>
-
-            <!-- Pencarian Cepat 404 -->
-            <form class="error-404-search" id="quickSearchForm" action="javascript:void(0);">
-                <input class="error-404-input" id="quickSearchInput" type="text" placeholder="Ketik yang kamu cari (misal: kanji, kelas, lomba)..." autocomplete="off" aria-label="Pencarian cepat">
-                <button class="error-404-search-btn" type="submit">Cari</button>
-            </form>
-
-            <!-- 4 Kartu Destinasi Alternatif Berpendar Wagara -->
-            <div class="error-404-nav-grid">
-                <a class="error-404-nav-card" href="index.html">
-                    <span class="error-404-nav-icon">🌸</span>
-                    <span class="error-404-nav-label">Beranda</span>
-                    <span class="error-404-nav-sub">Gerbang Utama</span>
-                </a>
-                <a class="error-404-nav-card" href="kelas/index.html">
-                    <span class="error-404-nav-icon">📖</span>
-                    <span class="error-404-nav-label">Kelas Belajar</span>
-                    <span class="error-404-nav-sub">Dasar &amp; Lanjutan</span>
-                </a>
-                <a class="error-404-nav-card" href="kamus/index.html">
-                    <span class="error-404-nav-icon">🔍</span>
-                    <span class="error-404-nav-label">Kamus Kanji</span>
-                    <span class="error-404-nav-sub">Kosakata &amp; Goresan</span>
-                </a>
-                <a class="error-404-nav-card" href="sora/index.html">
-                    <span class="error-404-nav-icon">🤖</span>
-                    <span class="error-404-nav-label">Tanya Sora</span>
-                    <span class="error-404-nav-sub">Asisten Virtual</span>
+                <a class="btn-hero-secondary" href="./kelas/index.html">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                    <span>Kunjungi Kelas</span>
                 </a>
             </div>
-        </section>
+        </div>
     </main>
 
-    <!-- Footer Resmi -->
-    <footer class="global-footer">
-        <div class="global-footer-main">
-            <div class="global-footer-col left">
-                <img loading="eager" fetchpriority="high" decoding="async" class="footer-logo" src="images/mirai/logo/MNH1-nav.png" alt="MIRAI NO HANA" width="407" height="123">
-                <p class="global-footer-disclaimer"><strong>DISCLAIMER &amp; ATRIBUSI |</strong> Seluruh karya seni visual, materi budaya, dan karakter dalam situs ini merupakan hak cipta dari masing-masing kreator aslinya. Website ini dihadirkan murni sebagai media pembelajaran kreatif non-komersial bagi anggota dan sahabat pecinta bahasa Jepang.</p>
-            </div>
-            <div class="global-footer-col right">
-                <h4 class="global-footer-heading">Sosial Media</h4>
-                <a class="global-footer-social" href="https://www.instagram.com/mirainohana_smawh2?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mirai No Hana">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                    <span>@mirainohana_smawh2</span>
-                </a>
-                <a class="global-footer-social" href="https://www.tiktok.com/@nihongo.kurabu.wh2?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok Mirai No Hana">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743 2.895 2.895 0 0 1 3.19-4.51v-3.5a6.34 6.34 0 0 0-1.001-.08 6.345 6.345 0 0 0-6.343 6.345 6.345 6.345 0 0 0 6.343 6.345 6.34 6.34 0 0 0 6.343-6.345V8.751a8.28 8.28 0 0 0 4.884 1.579V6.88a4.83 4.83 0 0 1-1-.194z"/></svg>
-                    <span>@nihongo.kurabu.wh2</span>
-                </a>
-                <h4 class="global-footer-heading">Akun GitHub</h4>
-                <a class="global-footer-social" href="https://github.com/nihongokurabuwh/Mirai-No-Webu" target="_blank" rel="noopener noreferrer" aria-label="GitHub Mirai No Hana">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                    <span>nihongokurabuwh/Mirai-No-Webu</span>
-                </a>
-            </div>
+    <!-- Drawer Navigasi -->
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+    <aside class="drawer-nav" id="drawerNav" aria-label="Menu Navigasi" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-title">MENU</span>
+            <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Tutup Menu">✕</button>
         </div>
-        <div class="global-footer-bottom">
-            <p>© 2026 MIRAI NO HANA — SMA Wachid Hasyim 2 Taman | Kabinet Sora | Ditenagai oleh GitHub Pages</p>
-        </div>
-    </footer>
+        <nav class="drawer-links">
+            <a href="./index.html">BERANDA</a>
+            <a href="./kelas/index.html">KELAS &amp; KURIKULUM</a>
+            <a href="./kamus/index.html">KAMUS</a>
+            <a href="./kegiatan/index.html">PROGRAM &amp; FASILITAS</a>
+            <a href="./toko/index.html">TOKO</a>
+            <a href="./peringkat/index.html">PAPAN PERINGKAT</a>
+            <a href="./lomba/index.html">LOMBA &amp; ACARA</a>
+            <a href="./tentang/index.html">TENTANG</a>
+            <a href="./sora/index.html">TANYA SORA</a>
+        </nav>
+    </aside>
 
-    <button class="to-top" type="button" aria-label="Kembali ke atas">↑</button>
-    <script defer src="js/main.js?v=1c0da60f"></script>
     <script>
-        // Logika Pencarian Cepat Cerdas 404
-        document.getElementById('quickSearchForm')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const query = (document.getElementById('quickSearchInput')?.value || '').trim().toLowerCase();
-            if (!query) return;
-
-            if (query.includes('kamus') || query.includes('kanji') || query.includes('kosakata') || query.includes('arti')) {
-                window.location.href = 'kamus/index.html';
-            } else if (query.includes('kelas') || query.includes('dasar') || query.includes('lanjut') || query.includes('latih') || query.includes('hiragana') || query.includes('katakana')) {
-                window.location.href = 'kelas/index.html';
-            } else if (query.includes('proker') || query.includes('kegiatan') || query.includes('ktn') || query.includes('njr') || query.includes('konbini') || query.includes('ramadhan')) {
-                window.location.href = 'kegiatan/index.html';
-            } else if (query.includes('lomba') || query.includes('matsuri') || query.includes('acara') || query.includes('event')) {
-                window.location.href = 'lomba/index.html';
-            } else if (query.includes('peringkat') || query.includes('prestasi') || query.includes('juara') || query.includes('poin')) {
-                window.location.href = 'peringkat/index.html';
-            } else if (query.includes('tentang') || query.includes('pengurus') || query.includes('profil') || query.includes('haori')) {
-                window.location.href = 'tentang/index.html';
-            } else if (query.includes('toko') || query.includes('beli') || query.includes('jual') || query.includes('merch') || query.includes('produk') || query.includes('onigiri') || query.includes('belanja')) {
-                window.location.href = 'toko/index.html';
-            } else if (query.includes('sora') || query.includes('chat') || query.includes('tanya')) {
-                window.location.href = 'sora/index.html';
-            } else {
-                // Default ke kamus dengan kata kunci pencarian
-                window.location.href = 'kamus/index.html';
+        (function () {
+            const bgImg = document.querySelector('.hero-404-bg');
+            if (bgImg) {
+                let attempt = 0;
+                bgImg.addEventListener('error', function () {
+                    attempt += 1;
+                    if (attempt === 1 && bgImg.dataset.fallback1) {
+                        bgImg.src = bgImg.dataset.fallback1;
+                    } else if (attempt === 2 && bgImg.dataset.fallback2) {
+                        bgImg.src = bgImg.dataset.fallback2;
+                    }
+                });
             }
-        });
+
+            const menuBtn = document.getElementById('menuBtn');
+            const closeBtn = document.getElementById('drawerCloseBtn');
+            const drawer = document.getElementById('drawerNav');
+            const backdrop = document.getElementById('drawerBackdrop');
+
+            function setDrawer(open) {
+                if (!drawer || !backdrop || !menuBtn) return;
+                drawer.classList.toggle('is-open', open);
+                backdrop.classList.toggle('is-open', open);
+                drawer.setAttribute('aria-hidden', String(!open));
+                backdrop.setAttribute('aria-hidden', String(!open));
+                menuBtn.setAttribute('aria-expanded', String(open));
+                if (open && closeBtn) closeBtn.focus();
+            }
+
+            menuBtn?.addEventListener('click', () => setDrawer(true));
+            closeBtn?.addEventListener('click', () => setDrawer(false));
+            backdrop?.addEventListener('click', () => setDrawer(false));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
+                    setDrawer(false);
+                    menuBtn?.focus();
+                }
+            });
+        })();
     </script>
 </body>
 </html>

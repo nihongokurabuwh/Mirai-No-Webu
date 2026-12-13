@@ -38,7 +38,7 @@
     <!-- Library Markdown, Sanitizer, & Sora Master Logic -->
     <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
-    <script defer src="../js/sora.js?v=6338e965"></script>
+    <script src="../js/sora.js?v=6338e965"></script>
 
     <style>
         :root {
@@ -1030,13 +1030,6 @@
         </div>
 
         <div class="suggestions">
-            <div class="mode-control-group" title="Klik tombol untuk ganti mode kepribadian Sora: Pelajar → Bercanda → Husbu">
-                <button id="modeSwitchBtn" type="button" class="mode-switch-btn mode-pelajar" aria-label="Ganti Mode Kepribadian Sora">
-                    <span class="mode-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
-                    <span class="mode-text">SORA MODE: PELAJAR</span>
-                    <span class="mode-arrow" aria-hidden="true">↻</span>
-                </button>
-            </div>
             <div class="suggestions-actions">
                 <button id="randomStickerBtn" type="button" class="sticker-random-btn" title="Minta stiker random dari Sora" aria-label="Kirim Stiker Random">
                     <span class="sticker-btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></span>
@@ -1076,7 +1069,6 @@
         const clearBtn = document.getElementById('clearBtn');
         const randomStickerBtn = document.getElementById('randomStickerBtn');
         const typing = document.getElementById('typing');
-        const modeSwitchBtn = document.getElementById('modeSwitchBtn');
 
         const API_URL = "https://sora-proxy.aqmarboli.workers.dev";
         const MODELS_TO_TRY = [
@@ -1088,121 +1080,14 @@
         ];
 
         const SORA_CONFIG = window.SoraConfig || {};
-        const SORA_MODES = (SORA_CONFIG && SORA_CONFIG.MODE_CONFIGS) ? SORA_CONFIG.MODE_CONFIGS : {
-            standard: {
-                id: 'standard',
-                name: 'STANDARD',
-                btnText: 'SORA MODE: STANDARD',
-                icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>',
-                className: 'mode-standard',
-                welcome: "Halo! Aku Asora Aokita (Sora). Mau santai ngobrol atau ada materi yang mau kita bahas bareng hari ini?",
-                suggestions: ["Kenalan sama ekskul Mirai no Hana dong", "Gimana urutan mulai belajar bahasa Jepang dari nol?", "Trik cepat bedain huruf Hiragana dan Katakana", "Rekomendasi anime bagus buat nemenin belajar"]
-            },
-            teman: {
-                id: 'teman',
-                name: 'TEMAN',
-                btnText: 'SORA MODE: TEMAN',
-                icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>',
-                className: 'mode-teman',
-                welcome: "Yoo! Lagi santai ya? Tumben nih mampir, mau cerita apa atau lagi pusing sama tugas sekolah?",
-                suggestions: ["Lagi pusing tugas sekolah nih, butuh suntikan semangat", "Anime season ini yang wajib ditonton apa ya menurutmu?", "Wkwk ada cerita absurd nggak selama kegiatan ekskul?", "Enakan mulai cicil kanji atau grammar dulu sih?"]
-            },
-            sensei: {
-                id: 'sensei',
-                name: 'SENSEI',
-                btnText: 'SORA MODE: SENSEI',
-                icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>',
-                className: 'mode-sensei',
-                welcome: "Konnichiwa! Di mode Sensei ini, kita bisa kupas tuntas tata bahasa, kanji, atau persiapan JLPT dengan santai. Materi apa yang ingin kamu pahami hari ini?",
-                suggestions: ["Bisa jelasin perbedaan partikel は (wa) dan が (ga)?", "Trik cepat hafal huruf Katakana yang mirip dong (シ vs ツ)", "Bikinin contoh percakapan praktis pesan makanan di resto Jepang", "Pola kalimat dasar JLPT N5 yang paling sering dipakai apa aja?"]
-            },
-            husbu: {
-                id: 'husbu',
-                name: 'HUSBU',
-                btnText: 'SORA MODE: HUSBU',
-                icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
-                className: 'mode-husbu',
-                welcome: "Hai. Capek ya hari ini? Duduk dulu santai, ceritain apa aja yang lagi ada di pikiranmu... aku dengerin kok.",
-                suggestions: ["Hari ini capek banget, butuh didengerin sebentar...", "Menurutmu aku harus istirahat dulu apa lanjut nugas ya?", "Ceritain hal yang bikin hati tenang dong", "Boleh temenin aku begadang nugas sebentar?"]
-            }
-        };
-
-        // Aliases backward-compatibility
-        if (!SORA_MODES.pelajar) SORA_MODES.pelajar = SORA_MODES.standard;
-        if (!SORA_MODES.bercanda) SORA_MODES.bercanda = SORA_MODES.teman;
-
-        const MODE_CYCLE = (SORA_CONFIG && SORA_CONFIG.MODE_CYCLE) ? SORA_CONFIG.MODE_CYCLE : ['standard', 'teman', 'sensei', 'husbu'];
-        let currentSoraMode = 'standard';
-        try {
-            const savedMode = localStorage.getItem('sora-mode');
-            if (savedMode) {
-                const norm = SORA_CONFIG.normalizeModeId ? SORA_CONFIG.normalizeModeId(savedMode) : savedMode;
-                if (SORA_MODES[norm]) {
-                    currentSoraMode = norm;
-                }
-            }
-        } catch (e) {}
-
         const DEFAULT_GREETING = (SORA_CONFIG && typeof SORA_CONFIG.getWelcomeMessage === 'function')
-            ? SORA_CONFIG.getWelcomeMessage(currentSoraMode)
-            : (SORA_MODES[currentSoraMode]?.welcome || "Halo! Aku Asora Aokita (Sora). Mau santai ngobrol atau ada hal yang mau kita bahas bareng hari ini?");
+            ? SORA_CONFIG.getWelcomeMessage()
+            : "Halo! Aku Asora Aokita (Sora). Mau santai ngobrol atau ada hal yang mau kita bahas bareng hari ini?";
 
         const STORAGE_KEY = "sora-chat-v13";
         let messages = loadHistory();
         if (!messages.length || (messages.length === 1 && messages[0].role === "assistant")) {
-            messages = [{ role: "assistant", content: DEFAULT_GREETING, mode: currentSoraMode }];
-        }
-
-        function renderSuggestionChips(config) {
-            let container = document.getElementById('suggestionChips');
-            if (!container) {
-                const actions = drawer ? drawer.querySelector('.suggestions-actions') : null;
-                if (actions) {
-                    container = document.createElement('div');
-                    container.id = 'suggestionChips';
-                    container.className = 'suggestion-chips-container';
-                    actions.parentNode.insertBefore(container, actions);
-                }
-            }
-            if (!container) return;
-            const list = config.suggestions || [];
-            container.innerHTML = list.map(q => `
-                <button type="button" class="suggestion-chip" data-chip="${esc(q)}">${esc(q)}</button>
-            `).join('');
-            container.querySelectorAll('.suggestion-chip').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const txt = btn.getAttribute('data-chip');
-                    if (txt) send(txt);
-                });
-            });
-        }
-
-        function updateModeUI() {
-            const config = SORA_MODES[currentSoraMode] || SORA_MODES.standard || SORA_MODES.pelajar;
-            if (drawer) {
-                drawer.setAttribute('data-sora-mode', config.id || currentSoraMode);
-                drawer.classList.remove('mode-standard', 'mode-teman', 'mode-sensei', 'mode-husbu', 'mode-pelajar', 'mode-bercanda');
-                drawer.classList.add(`mode-${config.id || currentSoraMode}`);
-            }
-            if (modeSwitchBtn) {
-                modeSwitchBtn.className = `mode-switch-btn ${config.className}`;
-                modeSwitchBtn.innerHTML = `
-                    <span class="mode-icon">${config.icon}</span>
-                    <span class="mode-text">${config.btnText}</span>
-                    <span class="mode-arrow" aria-hidden="true">↻</span>
-                `;
-            }
-            renderSuggestionChips(config);
-        }
-
-        function switchSoraMode() {
-            const currentIdx = MODE_CYCLE.indexOf(currentSoraMode);
-            const nextIdx = (currentIdx + 1) % MODE_CYCLE.length;
-            currentSoraMode = MODE_CYCLE[nextIdx];
-            try {
-                localStorage.setItem('sora-mode', currentSoraMode);
-            } catch (e) {}
-            updateModeUI();
+            messages = [{ role: "assistant", content: DEFAULT_GREETING }];
         }
 
         function openDrawer() {
@@ -1328,7 +1213,10 @@
             }
         }
 
-        function fallbackReply() {
+        function fallbackReply(userText) {
+            if (window.SoraService && typeof window.SoraService.fallbackReply === 'function') {
+                return window.SoraService.fallbackReply(userText);
+            }
             return "Maaf ya, sepertinya koneksi Sora sedang ada sedikit kendala. Boleh coba tanyakan lagi beberapa saat lagi?";
         }
 
@@ -1340,15 +1228,13 @@
         }
 
         async function tryModel(userText, model) {
-            const config = SORA_MODES[currentSoraMode] || SORA_MODES.standard || SORA_MODES.pelajar;
-            const systemPrompt = (SORA_CONFIG && typeof SORA_CONFIG.getSystemPrompt === 'function')
-                ? SORA_CONFIG.getSystemPrompt(currentSoraMode)
-                : (config.prompt || "");
+            const cfg = window.SoraConfig || SORA_CONFIG;
+            const systemPrompt = (cfg && typeof cfg.getSystemPrompt === 'function')
+                ? cfg.getSystemPrompt()
+                : (cfg.BASE_SYSTEM_PROMPT || "");
 
-            // Isolasi absolut: ambil hanya pesan dari mode yang aktif (atau pesan awal tanpa tag mode)
-            // dan abaikan pesan system_notice
             const recentMessages = messages
-                .filter(m => (m.role === 'user' || m.role === 'assistant') && (!m.mode || m.mode === currentSoraMode))
+                .filter(m => m.role === 'user' || m.role === 'assistant')
                 .slice(-6)
                 .map(m => ({
                     role: m.role,
@@ -1394,7 +1280,7 @@
                                  /^(stiker|sticker)(\s*(dong|random|nya|lagi|sora)?|\?*)$/i.test(userText) ||
                                  /(stiker|sticker)\s*(dong|random|lagi)/i.test(userText);
             if (isStickerReq) {
-                messages.push({ role: "user", content: userText, mode: currentSoraMode });
+                messages.push({ role: "user", content: userText });
                 input.value = "";
                 autosize(input);
                 render();
@@ -1404,8 +1290,7 @@
                     const imagePath = `../images/mirai/stiker/${randomFile}`;
                     messages.push({
                         role: "assistant",
-                        content: `![Stiker Sora](${imagePath})`,
-                        mode: currentSoraMode
+                        content: `![Stiker Sora](${imagePath})`
                     });
                     setBusy(false);
                     render();
@@ -1413,7 +1298,7 @@
                 return;
             }
 
-            messages.push({ role: "user", content: userText, mode: currentSoraMode });
+            messages.push({ role: "user", content: userText });
             input.value = "";
             autosize(input);
             render();
@@ -1433,10 +1318,10 @@
                 }
 
                 if (!reply) throw lastError || new Error("Semua model gagal");
-                messages.push({ role: "assistant", content: reply, mode: currentSoraMode });
+                messages.push({ role: "assistant", content: reply });
             } catch (err) {
                 console.error("Error Sora:", err);
-                messages.push({ role: "assistant", content: fallbackReply(), mode: currentSoraMode });
+                messages.push({ role: "assistant", content: fallbackReply(userText) });
             } finally {
                 setBusy(false);
                 render();
@@ -1447,9 +1332,6 @@
         closeBtn.addEventListener('click', closeDrawer);
         if (fullscreenBtn) {
             fullscreenBtn.addEventListener('click', toggleFullscreen);
-        }
-        if (modeSwitchBtn) {
-            modeSwitchBtn.addEventListener('click', switchSoraMode);
         }
         sendBtn.addEventListener('click', () => send());
         input.addEventListener('input', () => autosize(input));
@@ -1483,7 +1365,7 @@
         }
         if (confirmClearBtn) {
             confirmClearBtn.addEventListener('click', () => {
-                messages = [{ role: "assistant", content: DEFAULT_GREETING, mode: currentSoraMode }];
+                messages = [{ role: "assistant", content: DEFAULT_GREETING }];
                 render();
                 closeClearModal();
             });
@@ -1521,8 +1403,7 @@
             setTimeout(() => {
                 messages.push({
                     role: "assistant",
-                    content: `![Stiker Sora](${imagePath})`,
-                    mode: currentSoraMode
+                    content: `![Stiker Sora](${imagePath})`
                 });
                 setBusy(false);
                 render();
@@ -1533,18 +1414,6 @@
             randomStickerBtn.addEventListener('click', sendRandomStickerFromSora);
         }
 
-        // Dukungan Scroll Halus Roda Mouse pada Bar Tombol Suggestions
-        const suggestionsBox = drawer ? drawer.querySelector('.suggestions') : null;
-        if (suggestionsBox) {
-            suggestionsBox.addEventListener('wheel', (e) => {
-                if (e.deltaY !== 0 && suggestionsBox.scrollWidth > suggestionsBox.clientWidth) {
-                    e.preventDefault();
-                    suggestionsBox.scrollLeft += e.deltaY;
-                }
-            }, { passive: false });
-        }
-
-        updateModeUI();
         render();
         autosize(input);
         closeDrawer();

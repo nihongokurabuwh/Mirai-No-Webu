@@ -2026,6 +2026,44 @@ function setupExpandableCards() {
 const cards = document.querySelectorAll("[data-expand-card]");
 if (!cards.length) return;
 
+function closeCard(targetCard) {
+  targetCard.classList.remove("is-expanded", "is-pulled");
+  if (targetCard.dataset.drawerPhase) {
+    targetCard.dataset.drawerPhase = "0";
+  }
+  const btn = targetCard.querySelector(".card-toggle");
+  if (btn) {
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Buka detail kartu");
+  }
+}
+
+function closeOtherCards(activeCard) {
+  cards.forEach((other) => {
+    if (other !== activeCard && (other.classList.contains("is-expanded") || other.classList.contains("is-pulled"))) {
+      closeCard(other);
+    }
+  });
+}
+
+function getPrimaryCardLink(card) {
+  const link = card.querySelector("a[data-expand-cta][href]:not([download])") || card.querySelector("a[data-expand-cta][href]");
+  if (!link) return null;
+  const rawHref = (link.getAttribute("href") || "").trim();
+  if (!rawHref || rawHref === "#") return null;
+  return link;
+}
+
+function navigateCardLink(link) {
+  if (!link) return;
+  window.MiraiSound?.play("toggle");
+  if (link.getAttribute("target") === "_blank") {
+    window.open(link.href, "_blank", "noopener,noreferrer");
+  } else {
+    window.location.href = link.href;
+  }
+}
+
 cards.forEach((card) => {
   if (card.dataset.expandBound === "true") return;
   card.dataset.expandBound = "true";
@@ -2038,61 +2076,77 @@ cards.forEach((card) => {
     return;
   }
 
-  // Standard 2-step card logic for all other cards
+  // Standard 2-step card logic: Klik 1 buka (+ tutup kartu lain), Klik 2 langsung pindah halaman jika ada link
   card.addEventListener("click", (e) => {
     if (card.classList.contains("card-coming-soon-locked") || !isAccessUnlocked()) {
-    if (card.classList.contains("card-coming-soon-locked")) {
-    e.preventDefault();
-    e.stopPropagation();
-    window.MiraiSound?.playClickIfIdle();
-    openPasswordModal();
-    return;
-    }
+      if (card.classList.contains("card-coming-soon-locked")) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.MiraiSound?.playClickIfIdle();
+        openPasswordModal();
+        return;
+      }
     }
 
     const ctaBtn = e.target.closest("[data-expand-cta]");
     if (ctaBtn) {
-    // Biarkan kombinasi Ctrl / Cmd / Shift / Alt klik membuka tab baru secara normal
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
-    return;
-    }
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        return;
+      }
 
-    // Jika kartu masih tertutup: buka kartu dulu dan batalkan navigasi
-    if (!card.classList.contains("is-expanded")) {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleCard(card, true);
-    return;
-    }
-    // Jika kartu sudah terbuka: navigasi berjalan normal, stop bubbling agar kartu tidak tertutup
-    e.stopPropagation();
-    return;
+      // Jika kartu masih tertutup: tutup kartu lain, buka kartu ini dulu, dan batalkan navigasi
+      if (!card.classList.contains("is-expanded")) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleCard(card, true);
+        return;
+      }
+      // Jika kartu sudah terbuka: navigasi berjalan normal
+      e.stopPropagation();
+      return;
     }
 
     // Jika klik pada link atau tombol interaktif lain selain toggle
     const otherInteractive = e.target.closest("a, button:not(.card-toggle), input, textarea, select");
     if (otherInteractive) {
-    return;
+      return;
     }
 
-    // Toggle buka / tutup kartu
-    const nextState = !card.classList.contains("is-expanded");
-    toggleCard(card, nextState);
+    // Jika kartu belum terbuka: buka kartu ini (dan otomatis tutup kartu lain)
+    if (!card.classList.contains("is-expanded")) {
+      toggleCard(card, true);
+      return;
+    }
+
+    // Jika kartu SUDAH terbuka: langsung navigasi ke halaman tujuan kartu (jika punya link)
+    const primaryLink = getPrimaryCardLink(card);
+    if (primaryLink) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        window.open(primaryLink.href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      navigateCardLink(primaryLink);
+      return;
+    }
+
+    // Jika kartu murni informatif tanpa link tujuan, klik akan menutupnya
+    toggleCard(card, false);
   });
 
-  // Handler khusus toggle button (keyboard accessible & click)
+  // Tombol toggle panah tetap berfungsi khusus untuk buka/tutup manual tanpa direct link
   if (toggleBtn) {
     toggleBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const nextState = !card.classList.contains("is-expanded");
-    toggleCard(card, nextState);
+      e.stopPropagation();
+      const nextState = !card.classList.contains("is-expanded");
+      toggleCard(card, nextState);
     });
   }
 });
 
 function toggleCard(card, shouldOpen) {
-  // Multi-expand universal: kartu yang terbuka bisa lebih dari satu secara bersamaan,
-  // kartu lain tidak tertutup otomatis dan hanya tertutup jika kartu bersangkutan diklik kembali.
+  if (shouldOpen) {
+    closeOtherCards(card);
+  }
   card.classList.toggle("is-expanded", shouldOpen);
 
   const toggleBtn = card.querySelector(".card-toggle");
@@ -2105,98 +2159,115 @@ function toggleCard(card, shouldOpen) {
 
 /**
    * Khusus Card Tentang Mirai no Hana:
-   * Alur 3x Klik & Penutupan Bertahap:
-   * - Klik 1 (card / tombol saat tertutup): buka deskripsi kartu (is-expanded: true, is-pulled: false)
-   * - Klik 2 (card / tombol saat deskripsi buka): buka animasi laci logo NK (is-pulled: true)
-   * - Klik 3 (tombol saat animasi logo NK buka): navigasi menuju halaman tujuan (tentang/index.html)
-   * - Klik mundur 1 (card saat animasi logo NK buka): tutup animasi logo NK (is-pulled: false, deskripsi tetap buka)
-   * - Klik mundur 2 (card saat deskripsi buka setelah animasi tutup): tutup deskripsi kartu (is-expanded: false)
+   * - Klik 1 (saat tertutup): tutup kartu lain, buka deskripsi kartu (is-expanded: true)
+   * - Klik 2 (saat deskripsi buka): buka animasi laci logo NK (is-pulled: true)
+   * - Klik 3 (saat laci logo NK sudah buka): klik area mana saja pada kartu atau CTA langsung pindah halaman
+   * - Tombol .card-toggle: buka/tutup kartu secara manual
 */
 function setupAboutDrawerCard(card, toggleBtn) {
   function updateToggle(shouldOpen) {
     if (toggleBtn) {
-    toggleBtn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
-    toggleBtn.setAttribute("aria-label", shouldOpen ? "Tutup detail kartu" : "Buka detail kartu");
+      toggleBtn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+      toggleBtn.setAttribute("aria-label", shouldOpen ? "Tutup detail kartu" : "Buka detail kartu");
     }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (card.classList.contains("is-expanded")) {
+        closeCard(card);
+      } else {
+        closeOtherCards(card);
+        card.classList.add("is-expanded");
+        card.classList.remove("is-pulled");
+        card.dataset.drawerPhase = "desc";
+        updateToggle(true);
+      }
+      window.MiraiSound?.play("toggle");
+    });
   }
 
   card.addEventListener("click", (e) => {
     if (card.classList.contains("card-coming-soon-locked")) {
-    e.preventDefault();
-    e.stopPropagation();
-    window.MiraiSound?.playClickIfIdle();
-    openPasswordModal();
-    return;
+      e.preventDefault();
+      e.stopPropagation();
+      window.MiraiSound?.playClickIfIdle();
+      openPasswordModal();
+      return;
     }
 
     const ctaBtn = e.target.closest("[data-expand-cta]");
 
     // 1. Aksi Klik pada Tombol CTA ("TENTANG MIRAI NO HANA ->")
     if (ctaBtn) {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
-    return;
-    }
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        return;
+      }
 
-    // Klik 1: Jika kartu masih tertutup -> buka deskripsi
-    if (!card.classList.contains("is-expanded")) {
-    e.preventDefault();
-    e.stopPropagation();
-    card.classList.add("is-expanded");
-    card.classList.remove("is-pulled");
-    card.dataset.drawerPhase = "desc";
-    updateToggle(true);
-    return;
-    }
+      // Klik 1: Jika kartu masih tertutup -> tutup kartu lain, buka deskripsi
+      if (!card.classList.contains("is-expanded")) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeOtherCards(card);
+        card.classList.add("is-expanded");
+        card.classList.remove("is-pulled");
+        card.dataset.drawerPhase = "desc";
+        updateToggle(true);
+        window.MiraiSound?.play("toggle");
+        return;
+      }
 
-    // Klik 2: Jika deskripsi sudah buka, tapi animasi logo NK belum buka -> buka animasi logo NK
-    if (!card.classList.contains("is-pulled")) {
-    e.preventDefault();
-    e.stopPropagation();
-    card.classList.add("is-pulled");
-    card.dataset.drawerPhase = "logo";
-    return;
-    }
+      // Klik 2: Jika deskripsi sudah buka, tapi animasi logo NK belum buka -> buka animasi logo NK
+      if (!card.classList.contains("is-pulled")) {
+        e.preventDefault();
+        e.stopPropagation();
+        card.classList.add("is-pulled");
+        card.dataset.drawerPhase = "logo";
+        window.MiraiSound?.play("toggle");
+        return;
+      }
 
-    // Klik 3: Jika animasi logo NK sudah buka -> pindah ke page yang dituju
-    e.stopPropagation();
-    return;
+      // Klik 3: Jika animasi logo NK sudah buka -> pindah ke page yang dituju
+      e.stopPropagation();
+      return;
     }
 
     // Abaikan jika klik elemen interaktif lain selain toggle
     const otherInteractive = e.target.closest("a, input, textarea, select");
     if (otherInteractive) {
-    return;
+      return;
     }
 
-    // 2. Aksi Klik pada Area Card atau Tombol Toggle
-    // Klik 1: Jika kartu masih tertutup -> buka deskripsi
+    // 2. Aksi Klik pada Area Card
+    // Klik 1: Jika kartu masih tertutup -> tutup kartu lain, buka deskripsi
     if (!card.classList.contains("is-expanded")) {
-    card.classList.add("is-expanded");
-    card.classList.remove("is-pulled");
-    card.dataset.drawerPhase = "desc";
-    updateToggle(true);
-    return;
+      closeOtherCards(card);
+      card.classList.add("is-expanded");
+      card.classList.remove("is-pulled");
+      card.dataset.drawerPhase = "desc";
+      updateToggle(true);
+      window.MiraiSound?.play("toggle");
+      return;
     }
 
-    // Klik mundur 1: Jika animasi logo NK sedang buka -> tutup animasi logo NK
-    if (card.classList.contains("is-pulled")) {
-    card.classList.remove("is-pulled");
-    card.dataset.drawerPhase = "closing"; // Tandai fase penutupan mundur
-    return;
+    // Klik 2: Jika deskripsi buka tapi laci logo belum ditarik -> tarik laci logo NK
+    if (!card.classList.contains("is-pulled")) {
+      card.classList.add("is-pulled");
+      card.dataset.drawerPhase = "logo";
+      window.MiraiSound?.play("toggle");
+      return;
     }
 
-    // Klik mundur 2: Jika deskripsi buka dan animasi baru ditutup -> tutup deskripsi
-    if (card.dataset.drawerPhase === "closing") {
-    card.classList.remove("is-expanded");
-    card.classList.remove("is-pulled");
-    card.dataset.drawerPhase = "0";
-    updateToggle(false);
-    return;
+    // Klik 3: Jika laci logo NK sudah terbuka penuh -> direct link ke halaman tujuan tanpa harus klik tombol CTA
+    const primaryLink = getPrimaryCardLink(card);
+    if (primaryLink) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        window.open(primaryLink.href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      navigateCardLink(primaryLink);
     }
-
-    // Klik 2 (fase maju): Jika deskripsi buka -> buka animasi logo NK
-    card.classList.add("is-pulled");
-    card.dataset.drawerPhase = "logo";
   });
 }
 }
